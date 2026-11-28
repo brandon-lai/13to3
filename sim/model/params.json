@@ -1,0 +1,1165 @@
+{
+ "$comment": "Every physical number the simulator uses, with where it came from. build.rs turns each param into a Rust constant; the website's model-assumptions page renders this same file. Labels: official = a SpaceX/NASA/FAA statement; published = a named third party's estimate or measurement; derived = arithmetic on other entries (shown in the note); estimate = no published figure, our engineering estimate; fitted = tuned so the scripted autopilot reproduces the Flight 5 webcast telemetry; standard = a physical constant or standard model. Units are SI unless the unit field says otherwise.",
+ "version": 1,
+ "sources": {
+  "wgs84": {
+   "title": "NGA, World Geodetic System 1984 (WGS 84)",
+   "url": "https://earth-info.nga.mil/"
+  },
+  "iugg": {
+   "title": "Moritz, Geodetic Reference System 1980 (IUGG mean radius)",
+   "url": "https://geodesy.geology.ohio-state.edu/course/refpapers/00740128.pdf"
+  },
+  "ussa1976": {
+   "title": "U.S. Standard Atmosphere, 1976 (NOAA-S/T 76-1562)",
+   "url": "https://ntrs.nasa.gov/citations/19770009539"
+  },
+  "spacex-specs": {
+   "title": "SpaceX, Starship technical specifications",
+   "url": "https://www.spacex.com/vehicles/starship/technical-specifications"
+  },
+  "spacex-raptor2": {
+   "title": "SpaceX, Raptor 1 / 2 / 3 comparison (Aug 2024)",
+   "url": "https://twitter.com/SpaceX/status/1819795288116330594"
+  },
+  "spacex-flight7": {
+   "title": "SpaceX, Starship Flight 7 summary",
+   "url": "https://www.spacex.com/launches/starship-flight-7"
+  },
+  "wiki-super-heavy": {
+   "title": "Wikipedia, SpaceX Super Heavy",
+   "url": "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
+  },
+  "everyday-astronaut": {
+   "title": "Everyday Astronaut, Raptor engine comparison",
+   "url": "https://everydayastronaut.com/spacex-raptor-engine-comparison/"
+  },
+  "spacelaunchlive-raptor2": {
+   "title": "SpaceLaunchLive, Raptor 2 engine data",
+   "url": "https://spacelaunchlive.com/engines/raptor-2/"
+  },
+  "teslaoracle-gridfins": {
+   "title": "Tesla Oracle, Super Heavy grid fins (Aug 2025)",
+   "url": "https://www.teslaoracle.com/2025/08/16/spacex-reveals-grid-fins-of-the-next-gen-starship-super-heavy-booster/"
+  },
+  "ringwatchers-prop": {
+   "title": "Ringwatchers, Booster propellant distribution",
+   "url": "https://ringwatchers.com/article/booster-prop-distribution"
+  },
+  "retalt1": {
+   "title": "DLR, RETALT1 aerodynamic database (Zenodo 7027362, CC BY 4.0)",
+   "url": "https://zenodo.org/records/7027362"
+  },
+  "hiroshima-2004": {
+   "title": "Hiroshima & Tatsumi, grid fin aerodynamics, ICAS 2004 paper 092, fig. 7",
+   "url": "https://www.icas.org/icas_archive/ICAS2004/PAPERS/092.PDF"
+  },
+  "nasa-crossflow": {
+   "title": "NASA, circular-cylinder crossflow drag vs Mach and Reynolds number (NTRS 19770008057)",
+   "url": "https://ntrs.nasa.gov/citations/19770008057"
+  },
+  "korzun-2009": {
+   "title": "Korzun, Braun & Cruz, Survey of Supersonic Retropropulsion Technology, J. Spacecraft and Rockets 46(5), 2009",
+   "url": "https://doi.org/10.2514/1.41161"
+  },
+  "abramson-1966": {
+   "title": "Abramson (ed.), The Dynamic Behavior of Liquids in Moving Containers, NASA SP-106, 1966",
+   "url": "https://ntrs.nasa.gov/citations/19670006555"
+  },
+  "sutton-graves": {
+   "title": "Sutton & Graves, A general stagnation-point convective heating equation, NASA TR R-376, 1971",
+   "url": "https://ntrs.nasa.gov/citations/19720003329"
+  },
+  "mil-hdbk-1797": {
+   "title": "MIL-HDBK-1797, Flying Qualities of Piloted Aircraft (Dryden turbulence model), 1997",
+   "url": "https://en.wikipedia.org/wiki/Dryden_Wind_Turbulence_Model"
+  },
+  "igra2": {
+   "title": "NOAA NCEI, Integrated Global Radiosonde Archive v2, Brownsville TX (USM00072250)",
+   "url": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive"
+  },
+  "brink-telemetry": {
+   "title": "Sofie Brink, StarshipTelemetryExtractor, Flight 5 webcast OCR (MIT)",
+   "url": "https://github.com/SofieBrink/StarshipTelemetryExtractor"
+  },
+  "spacevoyaging-f5": {
+   "title": "Space Voyaging, Starship Flight 5 report",
+   "url": "https://www.spacevoyaging.com/news/2024/10/13/starship-completes-its-fifth-test-flight-demonstrating-booster-catch/"
+  },
+  "mapcarta-tower": {
+   "title": "Mapcarta, Starbase launch tower",
+   "url": "https://mapcarta.com/W968227813"
+  },
+  "spacelaunchlive-pad": {
+   "title": "SpaceLaunchLive, Orbital Launch Pad 1",
+   "url": "https://spacelaunchlive.com/pads/orbital-launch-pad-1/"
+  },
+  "spacelaunchlive-catch": {
+   "title": "SpaceLaunchLive, tower arm catch system",
+   "url": "https://spacelaunchlive.com/recovery/spacex-mechazilla-chopstick-catch/"
+  },
+  "byu-2024": {
+   "title": "Gee et al., Flight 5 booster flyback sonic boom measurements, JASA Express Letters, 2024",
+   "url": "https://doi.org/10.1121/10.0034453"
+  },
+  "teslarati-arms": {
+   "title": "Teslarati, launch tower catch arm installation",
+   "url": "https://www.teslarati.com/spacex-starship-launch-tower-mechazilla-catch-arm-installation/"
+  },
+  "ringwatchers-fins": {
+   "title": "Ringwatchers, Booster grid fins",
+   "url": "https://ringwatchers.com/article/booster-grid-fins"
+  },
+  "sael-catch": {
+   "title": "Ryan Sael, booster catch visualiser (model inputs)",
+   "url": "https://sael.net/booster-catch/"
+  },
+  "nasa-gridfin": {
+   "title": "NASA, grid fin aerodynamics Mach 0.5 to 2.5 (NTRS 20110013520), fig. 12",
+   "url": "https://ntrs.nasa.gov/citations/20110013520"
+  }
+ },
+ "groups": [
+  {
+   "id": "earth",
+   "title": "Earth and air",
+   "params": [
+    {
+     "key": "EARTH_MU",
+     "name": "Earth's gravitational parameter",
+     "value": 398600441800000.0,
+     "unit": "m^3/s^2",
+     "label": "standard",
+     "source": "wgs84"
+    },
+    {
+     "key": "EARTH_RADIUS",
+     "name": "Earth radius (spherical model)",
+     "value": 6371008.8,
+     "unit": "m",
+     "label": "standard",
+     "source": "iugg",
+     "note": "Spherical Earth. Local gravity at the pad comes out at 9.793 m/s^2 against 9.790 measured."
+    },
+    {
+     "key": "EARTH_OMEGA",
+     "name": "Earth rotation rate",
+     "value": 7.292115e-05,
+     "unit": "rad/s",
+     "label": "standard",
+     "source": "wgs84",
+     "note": "Integrated in the pad's rotating frame, so Coriolis and centrifugal terms are in the equations of motion."
+    },
+    {
+     "key": "PAD_LATITUDE",
+     "name": "Pad latitude",
+     "value": 25.9962,
+     "unit": "deg",
+     "label": "published",
+     "source": "spacelaunchlive-pad"
+    },
+    {
+     "key": "G0",
+     "name": "Standard gravity (for specific impulse)",
+     "value": 9.80665,
+     "unit": "m/s^2",
+     "label": "standard",
+     "source": "ussa1976"
+    }
+   ]
+  },
+  {
+   "id": "vehicle",
+   "title": "Booster",
+   "params": [
+    {
+     "key": "LENGTH",
+     "name": "Height, with hot-stage ring",
+     "value": 71.0,
+     "unit": "m",
+     "label": "published",
+     "source": "wiki-super-heavy",
+     "note": "Block 1/2."
+    },
+    {
+     "key": "DIAMETER",
+     "name": "Diameter",
+     "value": 9.0,
+     "unit": "m",
+     "label": "official",
+     "source": "spacex-specs"
+    },
+    {
+     "key": "DRY_MASS",
+     "name": "Dry mass at catch",
+     "value": 275000,
+     "unit": "kg",
+     "label": "published",
+     "source": "wiki-super-heavy",
+     "note": "Booster without the hot-stage ring, which is dropped after boostback."
+    },
+    {
+     "key": "HSR_MASS",
+     "name": "Hot-stage ring mass",
+     "value": 9000,
+     "unit": "kg",
+     "label": "estimate",
+     "note": "No published figure. A 9 m steel ring about 1.8 m tall. Jettisoned after boostback, as on Flight 5."
+    },
+    {
+     "key": "HSR_HEIGHT",
+     "name": "Hot-stage ring height",
+     "value": 1.8,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ENGINE_MASS",
+     "name": "Raptor 2 mass",
+     "value": 1630,
+     "unit": "kg",
+     "label": "official",
+     "source": "spacex-raptor2"
+    },
+    {
+     "key": "AFT_MASS",
+     "name": "Thrust structure, skirt and heat shield",
+     "value": 30000,
+     "unit": "kg",
+     "label": "estimate",
+     "note": "Structural masses are split so they sum to the published dry mass."
+    },
+    {
+     "key": "TANK_MASS",
+     "name": "Tank barrels and domes",
+     "value": 155210,
+     "unit": "kg",
+     "label": "estimate"
+    },
+    {
+     "key": "DOWNCOMER_MASS",
+     "name": "Methane downcomer and plumbing",
+     "value": 10000,
+     "unit": "kg",
+     "label": "estimate"
+    },
+    {
+     "key": "MISC_MASS",
+     "name": "Avionics, pressurant, catch pins",
+     "value": 14000,
+     "unit": "kg",
+     "label": "estimate"
+    },
+    {
+     "key": "GRIDFIN_MASS",
+     "name": "Grid fin mass, each",
+     "value": 3000,
+     "unit": "kg",
+     "label": "published",
+     "source": "teslaoracle-gridfins"
+    },
+    {
+     "key": "GRIDFIN_SPAN",
+     "name": "Grid fin radial span",
+     "value": 5.0,
+     "unit": "m",
+     "label": "published",
+     "source": "teslaoracle-gridfins",
+     "note": "Four fins, about 5 x 2.5 m. The long side sticks out from the hull."
+    },
+    {
+     "key": "GRIDFIN_WIDTH",
+     "name": "Grid fin width",
+     "value": 2.5,
+     "unit": "m",
+     "label": "published",
+     "source": "teslaoracle-gridfins"
+    },
+    {
+     "key": "GRIDFIN_Z",
+     "name": "Grid fin height above nozzle exits",
+     "value": 68.2,
+     "unit": "m",
+     "label": "estimate",
+     "source": "sael-catch",
+     "note": "Fins and catch pins share the top section, below the hot-stage ring; the fins sit far enough above the pins to clear the closed arms."
+    },
+    {
+     "key": "GRIDFIN_PAIR_ANGLE",
+     "name": "Angle between the fins of a pair",
+     "value": 60,
+     "unit": "deg",
+     "label": "published",
+     "source": "ringwatchers-fins",
+     "note": "Fins sit 120, 60, 120, 60 degrees apart."
+    },
+    {
+     "key": "PIN_Z",
+     "name": "Catch pin height above nozzle exits",
+     "value": 66.4,
+     "unit": "m",
+     "label": "published",
+     "note": "2.6 m below the 69 m top of the booster once the ring is gone. A visualiser model input, not a measurement. The pins sit midway in the two 60 degree gaps between fin pairs.",
+     "source": "sael-catch"
+    },
+    {
+     "key": "PIN_LENGTH",
+     "name": "Catch pin protrusion",
+     "value": 0.9,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "TANK_RADIUS",
+     "name": "Tank inner radius",
+     "value": 4.49,
+     "unit": "m",
+     "label": "derived",
+     "note": "Half the 9 m diameter less a 4 mm steel wall and clearance."
+    },
+    {
+     "key": "LOX_DENSITY",
+     "name": "Liquid oxygen density (densified)",
+     "value": 1180,
+     "unit": "kg/m^3",
+     "label": "estimate",
+     "note": "1141 at the normal boiling point; loaded subcooled."
+    },
+    {
+     "key": "CH4_DENSITY",
+     "name": "Liquid methane density (densified)",
+     "value": 440,
+     "unit": "kg/m^3",
+     "label": "estimate",
+     "note": "422 at the normal boiling point; loaded subcooled."
+    },
+    {
+     "key": "LOX_TANK_BOTTOM",
+     "name": "Main oxygen tank floor height",
+     "value": 5.0,
+     "unit": "m",
+     "label": "estimate",
+     "note": "Oxygen sits below methane in this booster."
+    },
+    {
+     "key": "CH4_TANK_BOTTOM",
+     "name": "Main methane tank floor height",
+     "value": 41.5,
+     "unit": "m",
+     "label": "derived",
+     "note": "Above an oxygen tank sized for 2,700 t at 1180 kg/m^3."
+    },
+    {
+     "key": "HEADER_RADIUS",
+     "name": "Landing oxygen tank radius",
+     "value": 2.3,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "HEADER_BOTTOM",
+     "name": "Landing oxygen tank floor height",
+     "value": 5.6,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "HEADER_LOX_CAPACITY",
+     "name": "Landing oxygen tank capacity",
+     "value": 66000,
+     "unit": "kg",
+     "label": "estimate",
+     "source": "ringwatchers-prop",
+     "note": "Ringwatchers documents a dedicated landing oxygen tank feeding the centre 13; its size is not published. Sized for Flight 5's own landing burn (about 9 s on 13 engines, then 21 s on 3) plus about 6 s of hover."
+    },
+    {
+     "key": "PROP_LIFTOFF_LOX",
+     "name": "Oxygen at liftoff",
+     "value": 2700000,
+     "unit": "kg",
+     "label": "published",
+     "source": "wiki-super-heavy",
+     "note": "Only what is left after ascent matters to the player."
+    },
+    {
+     "key": "PROP_LIFTOFF_CH4",
+     "name": "Methane at liftoff",
+     "value": 700000,
+     "unit": "kg",
+     "label": "published",
+     "source": "wiki-super-heavy"
+    },
+    {
+     "key": "SEP_LOX",
+     "name": "Main-tank oxygen at separation",
+     "value": 214500,
+     "unit": "kg",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "Set by the rocket equation: Flight 5's boostback changed horizontal speed by 1,765 m/s, so separation mass is 1.683 times the mass at boostback cutoff."
+    },
+    {
+     "key": "SEP_CH4",
+     "name": "Main-tank methane at separation",
+     "value": 76000,
+     "unit": "kg",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "Includes the methane the landing burn draws through the downcomer."
+    }
+   ]
+  },
+  {
+   "id": "engines",
+   "title": "Engines",
+   "params": [
+    {
+     "key": "ENGINE_COUNT",
+     "name": "Engines",
+     "value": 33,
+     "unit": "",
+     "label": "official",
+     "source": "spacex-specs",
+     "note": "20 fixed outer engines are ground-start only and stay dark on the return."
+    },
+    {
+     "key": "GIMBALED_COUNT",
+     "name": "Gimbaled engines",
+     "value": 13,
+     "unit": "",
+     "label": "official",
+     "source": "spacex-specs"
+    },
+    {
+     "key": "THRUST_SL",
+     "name": "Thrust at sea level",
+     "value": 2255500,
+     "unit": "N",
+     "label": "official",
+     "source": "spacex-raptor2",
+     "note": "230 tonnes-force."
+    },
+    {
+     "key": "ISP_VAC",
+     "name": "Specific impulse, vacuum",
+     "value": 347,
+     "unit": "s",
+     "label": "official",
+     "source": "spacex-raptor2",
+     "note": "SpaceX's figure for the sea-level engine; read here as its vacuum value."
+    },
+    {
+     "key": "ISP_SL",
+     "name": "Specific impulse, sea level",
+     "value": 327,
+     "unit": "s",
+     "label": "published",
+     "source": "everyday-astronaut"
+    },
+    {
+     "key": "MIXTURE_RATIO",
+     "name": "Oxidiser to fuel mass ratio",
+     "value": 3.6,
+     "unit": "",
+     "label": "published",
+     "source": "spacelaunchlive-raptor2"
+    },
+    {
+     "key": "THROTTLE_MIN",
+     "name": "Minimum throttle",
+     "value": 0.4,
+     "unit": "",
+     "label": "published",
+     "source": "spacelaunchlive-raptor2"
+    },
+    {
+     "key": "GIMBAL_MAX",
+     "name": "Gimbal range",
+     "value": 15,
+     "unit": "deg",
+     "label": "published",
+     "source": "everyday-astronaut"
+    },
+    {
+     "key": "GIMBAL_RATE",
+     "name": "Gimbal slew rate",
+     "value": 20,
+     "unit": "deg/s",
+     "label": "estimate"
+    },
+    {
+     "key": "THROTTLE_RATE",
+     "name": "Throttle slew rate",
+     "value": 0.5,
+     "unit": "1/s",
+     "label": "estimate",
+     "note": "Half the full range per second."
+    },
+    {
+     "key": "START_DELAY",
+     "name": "Relight: command to ignition",
+     "value": 1.5,
+     "unit": "s",
+     "label": "estimate"
+    },
+    {
+     "key": "START_RAMP",
+     "name": "Relight: ignition to set thrust",
+     "value": 1.4,
+     "unit": "s",
+     "label": "estimate",
+     "note": "Flight 5's landing burn shows deceleration building from about 1.5 s to 4 s after the reported start."
+    },
+    {
+     "key": "SHUTDOWN_TIME",
+     "name": "Shutdown tail-off",
+     "value": 0.6,
+     "unit": "s",
+     "label": "estimate"
+    },
+    {
+     "key": "RELIGHT_FAIL",
+     "name": "Chance a relight fails, typical day",
+     "value": 0.02,
+     "unit": "",
+     "label": "estimate",
+     "source": "spacex-flight7",
+     "note": "Flight 7 lost 1 of 10 boostback relights; Flight 5 lost none."
+    },
+    {
+     "key": "UNSETTLED_FAIL",
+     "name": "Added relight failure with unsettled propellant",
+     "value": 0.5,
+     "unit": "",
+     "label": "estimate"
+    },
+    {
+     "key": "RING_CENTER_R",
+     "name": "Centre engine ring radius",
+     "value": 0.95,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "RING_INNER_R",
+     "name": "Inner engine ring radius",
+     "value": 2.65,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "RING_OUTER_R",
+     "name": "Outer engine ring radius",
+     "value": 3.95,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "GIMBAL_POINT_Z",
+     "name": "Gimbal pivot above nozzle exit",
+     "value": 2.9,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ENGINE_CG_Z",
+     "name": "Engine centre of mass above nozzle exit",
+     "value": 1.9,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ENGINE_SPREAD",
+     "name": "Per-engine performance spread, typical day",
+     "value": 0.005,
+     "unit": "",
+     "label": "estimate",
+     "note": "One standard deviation of thrust at fixed flow."
+    },
+    {
+     "key": "BAD_DAY_WEAKNESS",
+     "name": "Engine weakness on a bad day",
+     "value": 0.012,
+     "unit": "",
+     "label": "estimate",
+     "note": "Thrust 1.2% low at the same propellant flow, so propellant runs tight."
+    }
+   ]
+  },
+  {
+   "id": "aero",
+   "title": "Aerodynamics",
+   "params": [
+    {
+     "key": "CA_MACH",
+     "name": "Axial force table: Mach",
+     "value": [
+      0.3,
+      0.5,
+      0.8,
+      0.9,
+      1.1,
+      1.5,
+      2.0,
+      2.5,
+      3.5,
+      4.0,
+      5.3,
+      6.0
+     ],
+     "unit": "",
+     "label": "published",
+     "source": "retalt1"
+    },
+    {
+     "key": "CA_TABLE",
+     "name": "Axial force coefficient, engines first",
+     "value": [
+      0.595,
+      0.595,
+      0.634,
+      0.711,
+      1.342,
+      1.544,
+      1.479,
+      1.482,
+      1.407,
+      1.32,
+      1.388,
+      1.261
+     ],
+     "unit": "",
+     "label": "published",
+     "source": "retalt1",
+     "note": "DLR's tail-first reusable booster, 6 m diameter, no plume. A proxy: the workbook quotes about 20% uncertainty subsonic and 10% above. Below Mach 0.5 the first value is held."
+    },
+    {
+     "key": "CA_SCALE",
+     "name": "Axial force scale for this booster",
+     "value": 1.2,
+     "unit": "",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "Fitted so the descent crosses each kilometre within about a second of the Flight 5 webcast; inside the proxy's stated uncertainty."
+    },
+    {
+     "key": "CA_NOSE_FIRST",
+     "name": "Axial force coefficient, nose first",
+     "value": 0.85,
+     "unit": "",
+     "label": "estimate",
+     "note": "Only matters if control is lost and the booster tumbles."
+    },
+    {
+     "key": "CROSSFLOW_MACH",
+     "name": "Crossflow drag table: crossflow Mach",
+     "value": [
+      0.0,
+      0.4,
+      0.8,
+      1.2,
+      2.0,
+      4.0
+     ],
+     "unit": "",
+     "label": "estimate",
+     "source": "nasa-crossflow"
+    },
+    {
+     "key": "CROSSFLOW_CD",
+     "name": "Crossflow drag coefficient of the body",
+     "value": [
+      0.7,
+      0.7,
+      1.2,
+      1.6,
+      1.45,
+      1.35
+     ],
+     "unit": "",
+     "label": "estimate",
+     "source": "nasa-crossflow",
+     "note": "A 9 m cylinder flies at supercritical Reynolds numbers, so the subsonic value sits below the textbook 1.2."
+    },
+    {
+     "key": "FIN_MACH",
+     "name": "Grid fin effectiveness table: Mach",
+     "value": [
+      0.5,
+      0.8,
+      1.2,
+      2.0
+     ],
+     "unit": "",
+     "label": "derived",
+     "source": "hiroshima-2004"
+    },
+    {
+     "key": "FIN_EFFECTIVENESS",
+     "name": "Grid fin effectiveness relative to Mach 0.5",
+     "value": [
+      1.0,
+      0.77,
+      0.83,
+      0.82
+     ],
+     "unit": "",
+     "label": "derived",
+     "source": "hiroshima-2004",
+     "note": "Normal-force slope of a hexagonal-cell grid fin, normalised to Mach 0.5: cells choke near Mach 1. NASA swept grid fins lose only about 8% at Mach 1.1, so the transonic dip is real but shallow. Held flat outside the table."
+    },
+    {
+     "key": "FIN_CNA",
+     "name": "Grid fin normal-force slope",
+     "value": 3.0,
+     "unit": "1/rad",
+     "label": "estimate",
+     "note": "Per fin frontal area, at Mach 0.5."
+    },
+    {
+     "key": "FIN_CA",
+     "name": "Grid fin axial force coefficient",
+     "value": 0.75,
+     "unit": "",
+     "label": "estimate",
+     "note": "Per fin frontal area. A grid fin is mostly open lattice, so its drag per frontal area sits well below a flat plate."
+    },
+    {
+     "key": "FIN_MAX",
+     "name": "Grid fin deflection limit",
+     "value": 20,
+     "unit": "deg",
+     "label": "estimate"
+    },
+    {
+     "key": "FIN_RATE",
+     "name": "Grid fin slew rate",
+     "value": 30,
+     "unit": "deg/s",
+     "label": "estimate"
+    },
+    {
+     "key": "RETRO_DRAG_K",
+     "name": "Plume drag blockage factor",
+     "value": 2.0,
+     "unit": "",
+     "label": "estimate",
+     "source": "korzun-2009",
+     "note": "Aerodynamic drag is divided by 1 + k C_T, where C_T is thrust over dynamic pressure times base area. Retropropulsion studies find central-nozzle drag nearly vanishes once C_T passes about 3."
+    },
+    {
+     "key": "HEAT_K",
+     "name": "Sutton-Graves constant, Earth air",
+     "value": 0.00017415,
+     "unit": "kg^0.5/m",
+     "label": "standard",
+     "source": "sutton-graves"
+    },
+    {
+     "key": "HEAT_RADIUS",
+     "name": "Effective nose radius of the engine bay",
+     "value": 4.5,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "HEAT_DAMAGE_FLUX",
+     "name": "Heat flux that damages the engine bay",
+     "value": 600000,
+     "unit": "W/m^2",
+     "label": "estimate",
+     "note": "Roughly twice the peak a nominal return sees."
+    },
+    {
+     "key": "QALPHA_LIMIT",
+     "name": "Aerodynamic load limit, dynamic pressure times angle of attack",
+     "value": 2500,
+     "unit": "kPa deg",
+     "label": "estimate",
+     "note": "Beyond this the body bends past its strength and breaks up. A nominal return peaks near half of it."
+    }
+   ]
+  },
+  {
+   "id": "slosh",
+   "title": "Propellant slosh",
+   "params": [
+    {
+     "key": "SLOSH_DAMPING",
+     "name": "Slosh damping ratio",
+     "value": 0.03,
+     "unit": "",
+     "label": "estimate",
+     "source": "abramson-1966",
+     "note": "First lateral mode of each tank as a pendulum, sized by Abramson's cylinder formulas. Smooth walls give 0.005 to 0.01, baffled tanks 0.03 to 0.08."
+    },
+    {
+     "key": "SETTLE_ACCEL",
+     "name": "Axial acceleration that settles propellant",
+     "value": 0.05,
+     "unit": "m/s^2",
+     "label": "estimate",
+     "note": "Ullage needs only a few thousandths of a g."
+    },
+    {
+     "key": "SETTLE_TIME",
+     "name": "Time to settle under that acceleration",
+     "value": 8.0,
+     "unit": "s",
+     "label": "estimate"
+    },
+    {
+     "key": "RCS_THRUST",
+     "name": "Cold-gas thruster force, per side",
+     "value": 22000,
+     "unit": "N",
+     "label": "estimate",
+     "note": "Vented ullage gas. Used for settling and for attitude in vacuum."
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "title": "Tower and arms",
+   "params": [
+    {
+     "key": "TOWER_HEIGHT",
+     "name": "Tower height",
+     "value": 146,
+     "unit": "m",
+     "label": "published",
+     "source": "mapcarta-tower"
+    },
+    {
+     "key": "TOWER_WIDTH",
+     "name": "Tower width",
+     "value": 12,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "TOWER_X",
+     "name": "Tower centre west of the launch mount",
+     "value": 30,
+     "unit": "m",
+     "label": "derived",
+     "source": "mapcarta-tower",
+     "note": "Published coordinates put the mount about 34 m east of the tower point."
+    },
+    {
+     "key": "ARM_LENGTH",
+     "name": "Arm length",
+     "value": 36,
+     "unit": "m",
+     "label": "published",
+     "source": "teslarati-arms",
+     "note": "About 36 m from tower to tip."
+    },
+    {
+     "key": "ARM_WIDTH",
+     "name": "Arm width",
+     "value": 2.0,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ARM_DEPTH",
+     "name": "Arm depth",
+     "value": 3.0,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ARM_CATCH_HEIGHT",
+     "name": "Arm rail height at catch",
+     "value": 94,
+     "unit": "m",
+     "label": "published",
+     "source": "sael-catch",
+     "note": "A visualiser model input, not a measurement. Puts the booster base about 28 m up."
+    },
+    {
+     "key": "ARM_OPEN_ANGLE",
+     "name": "Arm open angle",
+     "value": 20,
+     "unit": "deg",
+     "label": "derived",
+     "source": "sael-catch",
+     "note": "Arm centrelines about 29 m apart open and 11.1 m closed at the booster, 24 m from the hinge."
+    },
+    {
+     "key": "ARM_CLOSE_RATE",
+     "name": "Arm closing rate",
+     "value": 10,
+     "unit": "deg/s",
+     "label": "published",
+     "source": "sael-catch",
+     "note": "Visualiser models close the arms in about 2 s."
+    },
+    {
+     "key": "ARM_CLEARANCE",
+     "name": "Closed arm gap from booster skin",
+     "value": 0.15,
+     "unit": "m",
+     "label": "estimate"
+    },
+    {
+     "key": "ARM_SENSOR_LOAD",
+     "name": "Arm load that damages sensors",
+     "value": 2400000,
+     "unit": "N",
+     "label": "estimate",
+     "note": "A damaged tower fails the next flight's health check, as before Flight 6."
+    },
+    {
+     "key": "ARM_LOAD_LIMIT",
+     "name": "Arm structural load limit",
+     "value": 4000000,
+     "unit": "N",
+     "label": "estimate",
+     "note": "About 2.7 times the static load of a caught booster on one arm."
+    },
+    {
+     "key": "PIN_STIFFNESS",
+     "name": "Catch contact stiffness, pin, rail and carriage",
+     "value": 6000000,
+     "unit": "N/m",
+     "label": "estimate",
+     "note": "The arms ride a carriage with shock absorbers, so a caught booster settles about a quarter of a metre."
+    },
+    {
+     "key": "PIN_DAMPING",
+     "name": "Pin-to-rail contact damping ratio",
+     "value": 0.3,
+     "unit": "",
+     "label": "estimate"
+    },
+    {
+     "key": "PIN_FRICTION",
+     "name": "Pin-to-rail friction coefficient",
+     "value": 0.25,
+     "unit": "",
+     "label": "estimate",
+     "note": "Steel on steel, lubricated rail."
+    },
+    {
+     "key": "MOUNT_HEIGHT",
+     "name": "Launch mount top height",
+     "value": 20,
+     "unit": "m",
+     "label": "estimate",
+     "note": "The caught booster hangs a few metres above it."
+    },
+    {
+     "key": "MOUNT_RADIUS",
+     "name": "Launch mount radius",
+     "value": 6.5,
+     "unit": "m",
+     "label": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "flight5",
+   "title": "Flight 5 starting state",
+   "params": [
+    {
+     "key": "SEP_TIME",
+     "name": "Separation, mission time",
+     "value": 161,
+     "unit": "s",
+     "label": "published",
+     "source": "spacevoyaging-f5"
+    },
+    {
+     "key": "SEP_ALTITUDE",
+     "name": "Altitude at separation",
+     "value": 67600,
+     "unit": "m",
+     "label": "derived",
+     "source": "brink-telemetry",
+     "note": "From the moments the truncated altitude readout ticked over."
+    },
+    {
+     "key": "SEP_SPEED",
+     "name": "Speed at separation",
+     "value": 1452,
+     "unit": "m/s",
+     "label": "published",
+     "source": "brink-telemetry",
+     "note": "5,228 km/h on the webcast."
+    },
+    {
+     "key": "SEP_GAMMA",
+     "name": "Flight path angle at separation",
+     "value": 30.5,
+     "unit": "deg",
+     "label": "derived",
+     "source": "brink-telemetry",
+     "note": "Climb rate 736 m/s over speed 1,452 m/s."
+    },
+    {
+     "key": "SEP_DOWNRANGE",
+     "name": "Ground distance from the pad at separation",
+     "value": 56400,
+     "unit": "m",
+     "label": "derived",
+     "source": "brink-telemetry",
+     "note": "Horizontal speed integrated from liftoff."
+    },
+    {
+     "key": "LAUNCH_AZIMUTH",
+     "name": "Launch heading",
+     "value": 93,
+     "unit": "deg",
+     "label": "estimate",
+     "note": "East over the Gulf."
+    },
+    {
+     "key": "SEP_THROTTLE",
+     "name": "Centre engine throttle through staging",
+     "value": 0.5,
+     "unit": "",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    }
+   ]
+  },
+  {
+   "id": "autopilot",
+   "title": "Autopilot profile",
+   "params": [
+    {
+     "key": "FLIP_THROTTLE",
+     "name": "Centre engine throttle through the flip",
+     "value": 0.85,
+     "unit": "",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "The webcast's climb rate jumps while the booster points straight up mid-flip, which takes most of the centre three's thrust."
+    },
+    {
+     "key": "BB_ACCEL",
+     "name": "Boostback acceleration, first half",
+     "value": 43.5,
+     "unit": "m/s^2",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    },
+    {
+     "key": "BB_ACCEL_LATE",
+     "name": "Boostback acceleration once heading home",
+     "value": 36.0,
+     "unit": "m/s^2",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    },
+    {
+     "key": "BB_TRIM_DV",
+     "name": "Speed left when boostback drops to 3 engines",
+     "value": 75,
+     "unit": "m/s",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "Flight 5 finished boostback with about 9 s on the centre three."
+    },
+    {
+     "key": "BB_TRIM_ACCEL",
+     "name": "Boostback trim acceleration on 3 engines",
+     "value": 8.5,
+     "unit": "m/s^2",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    },
+    {
+     "key": "BB_APOGEE",
+     "name": "Apogee the boostback aims for",
+     "value": 96350,
+     "unit": "m",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "The truncated readout shows 96 km for 17 s, so the peak was about 96.35 km."
+    },
+    {
+     "key": "OFFSHORE_AIM",
+     "name": "Descent aim point offshore of the tower",
+     "value": 10,
+     "unit": "m",
+     "label": "estimate",
+     "source": "spacevoyaging-f5",
+     "note": "The descent aims for the landing burn to stop the booster this far short of the tower, on the ocean side, so a weak burn ends offshore rather than in the tower."
+    },
+    {
+     "key": "LB_IGNITION_ESTIMATE",
+     "name": "Landing burn ignition height used for steering",
+     "value": 2600,
+     "unit": "m",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "Flight 5's readout ticked below 2 km at T+390.8, about a second after the burn started."
+    },
+    {
+     "key": "LB_THROTTLE",
+     "name": "Landing burn planning throttle on 13 engines",
+     "value": 0.62,
+     "unit": "",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    },
+    {
+     "key": "LB_LATERAL_SHARE",
+     "name": "Landing-burn planned sideways braking",
+     "value": 0.5,
+     "unit": "of tilt authority",
+     "label": "estimate",
+     "source": "autopilot",
+     "note": "The approach toward the tower is planned to need half the sideways acceleration the tilt limit allows, leaving the rest for wind and error."
+    },
+    {
+     "key": "LB_PREDICT_SHARE",
+     "name": "Descent predictor braking share",
+     "value": 0.8,
+     "unit": "of tilt authority",
+     "label": "estimate",
+     "source": "autopilot",
+     "note": "While aiming the descent, the predictor assumes the landing burn can brake sideways at this share of the tilt limit."
+    },
+    {
+     "key": "LB_GATE_SPEED",
+     "name": "Speed at the 13 to 3 switch",
+     "value": 62,
+     "unit": "m/s",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "224 km/h on the webcast, 7 s after the burn starts."
+    },
+    {
+     "key": "LB_GATE_HEIGHT",
+     "name": "Height above the arms at the 13 to 3 switch",
+     "value": 430,
+     "unit": "m",
+     "label": "fitted",
+     "source": "brink-telemetry"
+    },
+    {
+     "key": "LB_FINAL_SPEED",
+     "name": "Descent rate entering the arms",
+     "value": 1.5,
+     "unit": "m/s",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "The webcast shows under 3 m/s through the last five seconds."
+    },
+    {
+     "key": "LB_FINAL_DECEL",
+     "name": "Deceleration the final descent plans for",
+     "value": 2.5,
+     "unit": "m/s^2",
+     "label": "fitted",
+     "source": "brink-telemetry",
+     "note": "The webcast takes about 21 s from the 13 to 3 switch to the catch."
+    }
+   ]
+  }
+ ]
+}
