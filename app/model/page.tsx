@@ -78,14 +78,14 @@ function Value({ p }: { p: Param }) {
   const u = unit(p.unit)
   if (Array.isArray(p.value)) {
     return (
-      <span className="readout text-[15px] break-words whitespace-normal">
+      <span className="readout text-body-sm break-words whitespace-normal">
         {p.value.map(num).join(", ")}
         {u && <span className="text-muted-foreground"> {u}</span>}
       </span>
     )
   }
   return (
-    <span className="readout text-[15px] whitespace-nowrap">
+    <span className="readout text-body-sm whitespace-nowrap">
       {num(p.value)}
       {u && <span className="text-muted-foreground"> {u}</span>}
     </span>
@@ -169,7 +169,7 @@ export default function ModelPage() {
               <li key={href}>
                 <a
                   href={href}
-                  className="inline-flex h-10 items-center rounded-sm bg-secondary px-3.5 text-[15px] shadow-border transition-colors duration-150 hover:bg-secondary-hover"
+                  className="inline-flex h-10 items-center rounded-sm bg-secondary px-3.5 text-body-sm shadow-border transition-colors duration-150 hover:bg-secondary-hover"
                 >
                   {label}
                 </a>
@@ -202,7 +202,7 @@ export default function ModelPage() {
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <h3 className="text-xl font-bold">The timeline</h3>
-              <table className="mt-4 w-full text-[15px]">
+              <table className="mt-4 w-full text-body-sm">
                 <caption className="sr-only">
                   Event times, webcast against sim, seconds after liftoff
                 </caption>
@@ -268,10 +268,10 @@ export default function ModelPage() {
                 ahead of the real booster.
               </p>
               <details className="group mt-4">
-                <summary className="inline-flex h-10 cursor-pointer items-center rounded-sm text-[15px] font-medium text-primary underline">
+                <summary className="inline-flex h-10 cursor-pointer items-center rounded-sm text-body-sm font-medium text-primary underline">
                   All {CROSS.length} crossings
                 </summary>
-                <table className="mt-3 w-full text-[15px]">
+                <table className="mt-3 w-full text-body-sm">
                   <caption className="sr-only">
                     Altitude crossings, seconds after liftoff
                   </caption>
@@ -424,13 +424,53 @@ export default function ModelPage() {
               <h3 id={`group-${g.id}-title`} className="text-2xl font-bold">
                 {g.title}
               </h3>
+              {/* Phones: one entry per number, top to bottom, instead of a five-column table. */}
+              <ul className="mt-4 divide-y divide-border rounded-2xl shadow-border sm:hidden">
+                {g.params.map((p) => {
+                  const src = p.source ? sources[p.source] : undefined
+                  return (
+                    <li key={p.key} className="px-4 py-3.5">
+                      <p className="font-medium text-foreground">{p.name}</p>
+                      <dl className="mt-1.5 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-body-sm">
+                        <dt className="text-muted-foreground">Value</dt>
+                        <dd className="min-w-0">
+                          <Value p={p} />
+                        </dd>
+                        <dt className="text-muted-foreground">Basis</dt>
+                        <dd>{BASIS[p.label].name}</dd>
+                        {src && p.source && (
+                          <>
+                            <dt className="text-muted-foreground">Source</dt>
+                            <dd className="min-w-0">
+                              <a
+                                href={`#src-${p.source}`}
+                                className="break-words text-foreground underline"
+                              >
+                                [{REF.get(p.source)}] {short(src.title)}
+                              </a>
+                            </dd>
+                          </>
+                        )}
+                        {p.note && (
+                          <>
+                            <dt className="text-muted-foreground">Note</dt>
+                            <dd className="text-muted-foreground">
+                              {prose(p.note)}
+                            </dd>
+                          </>
+                        )}
+                      </dl>
+                    </li>
+                  )
+                })}
+              </ul>
               <div
                 role="region"
                 aria-labelledby={`group-${g.id}-title`}
                 tabIndex={0}
-                className="relative mt-4 overflow-x-auto rounded-xl shadow-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="relative mt-4 hidden overflow-x-auto rounded-2xl shadow-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:block"
               >
-                <table className="w-full min-w-[860px] text-[15px]">
+                <table className="w-full min-w-[860px] text-body-sm">
                   <thead>
                     <tr className="border-b border-border bg-raised text-muted-foreground">
                       <th
@@ -537,7 +577,7 @@ export default function ModelPage() {
               <li
                 key={k}
                 id={`src-${k}`}
-                className="grid scroll-mt-6 grid-cols-[3ch_minmax(0,1fr)] gap-3 text-[15px]"
+                className="grid scroll-mt-6 grid-cols-[3ch_minmax(0,1fr)] gap-3 text-body-sm"
               >
                 <span className="readout text-muted-foreground">
                   {REF.get(k)}
@@ -554,7 +594,7 @@ export default function ModelPage() {
           <p className="mt-10">
             <Link
               href="/fly?a=0&c=4"
-              className="text-[15px] font-medium text-primary underline"
+              className="text-body-sm font-medium text-primary underline"
             >
               Fly Flight 5&apos;s morning yourself
             </Link>

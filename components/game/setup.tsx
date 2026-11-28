@@ -5,7 +5,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ASSISTS, CONDITIONS, type Assist } from "@/lib/game/run"
 import { Condition } from "@/lib/sim/layout"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 export function Setup({
   initialAssist,
@@ -116,7 +116,7 @@ function Choice({
             </span>
           ) : null}
         </span>
-        <span className="text-[15px] text-muted-foreground">{body}</span>
+        <span className="text-body-sm text-muted-foreground">{body}</span>
       </span>
     </label>
   )

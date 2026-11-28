@@ -2,7 +2,16 @@
 // The broadcast graphics over the flight: the telemetry strip along the bottom, the guidance
 // computer's readouts, the call prompts and the cues for whatever the player flies.
 
-import { Gauge as GaugeIcon, Pause, Volume2, VolumeX } from "lucide-react"
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Gauge as GaugeIcon,
+  Pause,
+  Volume2,
+  VolumeX,
+} from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState, useSyncExternalStore } from "react"
 
@@ -29,7 +38,7 @@ import {
   Phase,
   T,
 } from "@/lib/sim/layout"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 import type { FlightMode } from "./flight-app"
 
@@ -50,6 +59,8 @@ type Props = {
   onWarp: () => void
   onMute: () => void
   onPause: () => void
+  /** Reopens the end-of-flight card once it has been closed. */
+  onResults?: () => void
   controls: Controls | null
 }
 
@@ -76,44 +87,83 @@ export function FlightHud(p: Props) {
   const flying = outcome === Outcome.Flying
   // Below desktop widths the guidance readouts sit behind a toggle instead of beside the scene.
   const [guidance, setGuidance] = useState(false)
+  // A call takes the screen: on phones, opening one folds the readouts away.
+  const callOpen =
+    (tel[T.commitOpen] === 1 &&
+      tel[T.committed] === 0 &&
+      tel[T.diverted] === 0) ||
+    tel[T.decision] === 2
+  const [lastCall, setLastCall] = useState(callOpen)
+  if (callOpen !== lastCall) {
+    setLastCall(callOpen)
+    if (callOpen) setGuidance(false)
+  }
+  const touchColumn = mode === "fly" && flying && p.spec.assist > 0
+  // The switch from thirteen to three, large and in the eye line while it matters.
+  const switching =
+    mode !== "attract" &&
+    flying &&
+    (phase === Phase.LandingBurn || phase === Phase.Final)
   return (
     <div
-      className="pointer-events-none absolute inset-0 flex flex-col justify-between"
+      // Three rows, so the top bar, the scene's overlays and the strip can never cover each other.
+      className="pointer-events-none absolute inset-0 grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]"
       aria-label="Flight readouts"
       data-phase={phase}
       data-outcome={outcome}
     >
-      {mode !== "attract" && (
+      {mode !== "attract" ? (
         <TopBar
           {...p}
           guidance={flying ? guidance : undefined}
           onGuidance={() => setGuidance((g) => !g)}
         />
+      ) : (
+        <div />
       )}
-      {/* Phones stack the captions over a full-width prompt; wider screens put them side by side. */}
-      <div className="flex flex-1 flex-col items-stretch justify-end gap-3 px-3 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:px-5">
-        <Captions captions={p.captions} />
-        {mode !== "attract" && (
-          <div
-            className={cn(
-              "flex flex-col items-stretch gap-3 sm:items-end",
-              // On touch, Levels 1 and 2 keep the throttle lever's column clear at the right.
-              mode === "fly" && p.spec.assist > 0 && "pointer-coarse:pe-[6rem]"
+      <div className="relative min-h-0">
+        {/*
+          One column: the readouts (when open) at the top, the captions and prompts at the bottom.
+          They share the row in flow, so on a short phone it scrolls rather than stacking one
+          over the other. Wider screens put the captions and prompts side by side.
+        */}
+        <div className="absolute inset-0 flex flex-col gap-3 overflow-y-auto overscroll-contain px-3 pb-3 sm:px-5">
+          {mode !== "attract" && flying && (
+            <GuidancePanel {...p} open={guidance} />
+          )}
+          <div className="mt-auto flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+            <div className="flex min-w-0 flex-col items-start gap-3">
+              {switching && (
+                <EngineDiagram
+                  engines={engines(tel)}
+                  size={104}
+                  className="hidden rounded-full bg-card p-1.5 shadow-border sm:block"
+                />
+              )}
+              <Captions captions={p.captions} />
+            </div>
+            {mode !== "attract" && (
+              <div
+                className={cn(
+                  "flex flex-col items-stretch gap-3 sm:items-end",
+                  // On touch, Levels 1 and 2 keep the throttle lever's column clear at the right.
+                  touchColumn && "pointer-coarse:pe-[6.5rem]"
+                )}
+              >
+                {mode === "fly" && flying && <Prompts {...p} phase={phase} />}
+              </div>
             )}
-          >
-            {mode === "fly" && flying && <Prompts {...p} phase={phase} />}
           </div>
+        </div>
+        {touchColumn && (
+          <TouchControls
+            controls={p.controls}
+            assist={p.spec.assist}
+            onPress={p.onPress}
+            phase={phase}
+          />
         )}
       </div>
-      {mode !== "attract" && flying && <GuidancePanel {...p} open={guidance} />}
-      {mode === "fly" && flying && p.spec.assist > 0 && (
-        <TouchControls
-          controls={p.controls}
-          assist={p.spec.assist}
-          onPress={p.onPress}
-          phase={phase}
-        />
-      )}
       <TelemetryStrip
         tel={tel}
         header={p.header}
@@ -122,6 +172,36 @@ export function FlightHud(p: Props) {
     </div>
   )
 }
+
+/** The guidance computer's verdict on the predicted path, in words as well as colour. */
+function pathStatus(header: Float64Array | null): {
+  short: string
+  long: string
+  tone: "go" | "no-go" | "muted"
+} {
+  if (!header) return { short: "Solving", long: "Solving", tone: "muted" }
+  if (header[PH.inBox] === 1)
+    return { short: "In the box", long: "In the catch box", tone: "go" }
+  const off = Math.hypot(header[PH.endX], header[PH.endY])
+  if (header[PH.mode] === 0) {
+    const d =
+      off >= 1000 ? `${nf0.format(off / 1000)} km` : `${nf0.format(off)} m`
+    const dl =
+      off >= 1000 ? `${nf1.format(off / 1000)} km` : `${nf0.format(off)} m`
+    return { short: `${d} out`, long: `${dl} from the tower`, tone: "no-go" }
+  }
+  return {
+    short: `${nf0.format(off)} m off`,
+    long: `${nf0.format(off)} m off the arms`,
+    tone: "no-go",
+  }
+}
+
+const TONE = {
+  go: "text-go",
+  "no-go": "text-no-go",
+  muted: "text-muted-foreground",
+} as const
 
 function TopBar({
   spec,
@@ -134,9 +214,12 @@ function TopBar({
   warp,
   onWarp,
   tel,
+  header,
   guidance,
   onGuidance,
+  onResults,
 }: Props & { guidance?: boolean; onGuidance: () => void }) {
+  const status = pathStatus(header)
   const phase = tel[T.phase] as Phase
   const canWarp =
     mode !== "fly" ? phase < Phase.LandingBurn : phase === Phase.Coast
@@ -145,7 +228,7 @@ function TopBar({
       <div className="flex items-center gap-3 rounded-lg bg-card py-1.5 pr-3.5 pl-2 shadow-border">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-sm text-[15px] font-semibold text-strong"
+          className="flex items-center gap-2 rounded-sm text-body-sm font-semibold text-strong"
         >
           <EngineMark size={28} label="Thirteen to Three, home" />
           <span className="hidden sm:inline">Thirteen to Three</span>
@@ -156,7 +239,12 @@ function TopBar({
           {mode === "replay" ? ", replay" : ""}
         </span>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {onResults && (
+          <Button size="sm" onClick={onResults}>
+            Flight results
+          </Button>
+        )}
         {canWarp && (
           <Button variant="secondary" size="sm" onClick={onWarp}>
             {warp > 1 ? "Back to real time" : "Speed up the coast"}
@@ -192,16 +280,21 @@ function TopBar({
             : CAMERA_MODES.find((c) => c.id === camera)?.name.toLowerCase()}
         </Button>
         {guidance !== undefined && (
+          // Phones and tablets: the readouts' toggle doubles as the path's verdict, so it is
+          // always on screen in words.
           <Button
             variant="secondary"
-            size="icon-sm"
+            size="sm"
             className="lg:hidden"
             onClick={onGuidance}
-            aria-label="Guidance readouts"
             aria-expanded={guidance}
             aria-controls="guidance-panel"
           >
             <GaugeIcon absoluteStrokeWidth strokeWidth={1.75} />
+            <span className={cn("readout", TONE[status.tone])}>
+              {status.short}
+            </span>
+            <span className="sr-only">, guidance readouts</span>
           </Button>
         )}
         <Button
@@ -255,7 +348,7 @@ function Captions({ captions }: { captions: Caption[] }) {
       {live.map((c) => (
         <p
           key={c.id}
-          className="w-fit animate-in rounded-sm bg-card px-3 py-1.5 text-[15px] font-medium text-strong shadow-border fade-in-0 motion-safe:slide-in-from-bottom-1"
+          className="w-fit animate-in rounded-sm bg-card px-3 py-1.5 text-body-sm font-medium text-strong shadow-border fade-in-0 motion-safe:slide-in-from-bottom-1"
         >
           {c.text}
         </p>
@@ -288,13 +381,13 @@ function Prompts({
         key="call"
         role="group"
         aria-labelledby="call-title"
-        className="pointer-events-auto w-full max-w-[26rem] rounded-xl bg-card p-4 shadow-float"
+        className="pointer-events-auto w-full max-w-[26rem] rounded-2xl bg-card p-4 shadow-float"
       >
         <h2 id="call-title" className="text-lg font-bold">
           Tower: GO or <span className="whitespace-nowrap">NO-GO</span> for
           catch?
         </h2>
-        <p className="mt-1 text-[15px] text-muted-foreground">
+        <p className="mt-1 text-body-sm text-muted-foreground">
           {reasons.length
             ? `The tower can't be GO: ${reasons.join(", ")}.`
             : "Booster and tower are healthy. Without a GO before the boostback ends, the booster diverts to the Gulf."}
@@ -332,12 +425,12 @@ function Prompts({
         key="decision"
         role="group"
         aria-labelledby="decision-title"
-        className="pointer-events-auto w-full max-w-[26rem] rounded-xl bg-card p-4 shadow-float"
+        className="pointer-events-auto w-full max-w-[26rem] rounded-2xl bg-card p-4 shadow-float"
       >
         <h2 id="decision-title" className="text-lg font-bold">
           Centre engine {eng} didn&apos;t light
         </h2>
-        <p className="mt-1 text-[15px] text-muted-foreground">
+        <p className="mt-1 text-body-sm text-muted-foreground">
           Keep an inner engine running in its place, or finish on two. If you
           don&apos;t choose, the flight computer swaps in an inner engine in{" "}
           {nf0.format(Math.ceil(left))} s.
@@ -359,12 +452,16 @@ function Prompts({
       </div>
     )
   }
-  const cue = flyingCue(tel, header, spec.assist, phase, warp, touch)
+  // One thing at a time: while a call is open, the call is all there is.
+  const cue =
+    commitOpen || decision
+      ? null
+      : flyingCue(tel, header, spec.assist, phase, warp, touch)
   if (cue) {
     items.push(
       <p
         key="cue"
-        className="w-fit max-w-[26rem] rounded-lg bg-card px-3.5 py-2 text-[15px] text-strong shadow-border"
+        className="w-fit max-w-[26rem] rounded-lg bg-card px-3.5 py-2 text-body-sm text-strong shadow-border"
       >
         {cue}
       </p>
@@ -438,9 +535,7 @@ function flyingCue(
   }
   if (phase === Phase.Final) {
     if (assist === 1)
-      return touch
-        ? "Throttle for a slow, centred touchdown on the arms."
-        : `Throttle for a slow, centred touchdown. Aim point ${nf1.format(tel[T.aimX])} m east, ${nf1.format(tel[T.aimY])} m north (arrow keys).`
+      return `Throttle for a slow, centred touchdown. Aim point ${nf1.format(tel[T.aimX])} m east, ${nf1.format(tel[T.aimY])} m north${touch ? "." : " (arrow keys)."}`
     return "Throttle and attitude are yours. Hold it upright and slow into the arms."
   }
   return null
@@ -448,13 +543,9 @@ function flyingCue(
 
 function GuidancePanel({ tel, header, spec, open }: Props & { open: boolean }) {
   const h = header
-  const inBox = h ? h[PH.inBox] === 1 : false
-  const mode = h ? h[PH.mode] : 0
+  const status = pathStatus(h)
   const margin = h ? h[PH.fuelMargin] : NaN
   const phase = tel[T.phase] as Phase
-  const ex = h ? h[PH.endX] : 0
-  const ey = h ? h[PH.endY] : 0
-  const off = Math.hypot(ex, ey)
   const canHover = tel[T.minTwrThree] < 1
   const showLever =
     spec.assist > 0 && phase !== Phase.Coast && phase !== Phase.Descent
@@ -463,22 +554,14 @@ function GuidancePanel({ tel, header, spec, open }: Props & { open: boolean }) {
       id="guidance-panel"
       aria-label="Guidance computer"
       className={cn(
-        "pointer-events-none absolute top-20 left-3 w-60 flex-col gap-px overflow-hidden rounded-lg bg-border shadow-float lg:right-5 lg:left-auto lg:flex",
+        // In flow below desktop; at desktop widths it stands beside the scene, at the right for
+        // a mouse and at the left on a touchscreen, where the throttle column takes the right.
+        "pointer-events-none w-60 shrink-0 flex-col gap-px overflow-hidden rounded-lg bg-border shadow-float max-lg:pointer-events-auto lg:absolute lg:top-0 lg:flex lg:pointer-coarse:start-5 lg:pointer-fine:end-5",
         open ? "flex" : "hidden"
       )}
     >
       <Readout label="Predicted rest point">
-        {!h ? (
-          <span className="text-muted-foreground">Solving</span>
-        ) : inBox ? (
-          <span className="text-go">In the catch box</span>
-        ) : (
-          <span className="text-no-go">
-            {mode === 0
-              ? `${off >= 1000 ? nf1.format(off / 1000) + " km" : nf0.format(off) + " m"} from the tower`
-              : `${nf0.format(off)} m off the arms`}
-          </span>
-        )}
+        <span className={TONE[status.tone]}>{status.long}</span>
       </Readout>
       <Readout label="Fuel margin">
         {Number.isFinite(margin) ? (
@@ -496,7 +579,7 @@ function GuidancePanel({ tel, header, spec, open }: Props & { open: boolean }) {
             </span>
           </>
         ) : (
-          <span className="block text-[15px] text-muted-foreground">
+          <span className="block text-body-sm text-muted-foreground">
             Shown once the predicted path comes home
           </span>
         )}
@@ -533,7 +616,7 @@ function Readout({
   return (
     <div className="bg-card px-3.5 py-2.5">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <div className="mt-0.5 text-[15px] font-medium">{children}</div>
+      <div className="mt-0.5 text-body-sm font-medium">{children}</div>
     </div>
   )
 }
@@ -567,10 +650,16 @@ export function TelemetryStrip({
     <div
       className={cn(
         "pointer-events-none border-t border-border bg-card",
-        compact ? "px-4 py-2" : "px-3 py-2.5 sm:px-5"
+        compact ? "px-5 py-2" : "px-3 py-2.5 sm:px-5"
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-4 sm:gap-8">
+      <div
+        className={cn(
+          // Wraps on the narrowest phones rather than pushing the engine diagram off screen.
+          "flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-x-8",
+          compact && "mx-auto max-w-6xl"
+        )}
+      >
         <div className="min-w-0">
           <p className="readout text-xl font-semibold text-strong sm:text-2xl">
             {fmtTime(tel[T.t])}
@@ -608,10 +697,10 @@ function Gauge({
     <div className="min-w-0">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="whitespace-nowrap text-strong">
-        <span className="readout text-2xl font-semibold sm:text-[30px]">
+        <span className="readout text-2xl font-semibold sm:text-[1.875rem]">
           {value}
         </span>{" "}
-        <span className="readout text-[13px] font-medium text-muted-foreground">
+        <span className="readout text-unit font-medium text-muted-foreground">
           {unit}
         </span>
       </p>
@@ -635,14 +724,19 @@ function TouchControls({
     controls ? controls.input.throttle / 200 : 1
   )
   if (!controls) return null
+  const set = (v: number) => {
+    const c = Math.min(1, Math.max(0, v))
+    controls.setThrottle(c)
+    setLever(c)
+  }
   const setFromPointer = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
-    const v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
-    controls.setThrottle(v)
-    setLever(v)
+    set(1 - (e.clientY - r.top) / r.height)
   }
   return (
-    <div className="pointer-events-auto absolute right-3 bottom-28 hidden w-[5.5rem] flex-col items-stretch gap-2 pointer-coarse:flex">
+    // Fills the middle row's height and stacks from the bottom; the lever gives up height first
+    // on short screens, so the switches never ride up over the top bar.
+    <div className="absolute inset-y-3 end-3 hidden w-24 flex-col justify-end gap-2 pointer-coarse:flex">
       <div
         role="slider"
         tabIndex={0}
@@ -650,7 +744,7 @@ function TouchControls({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(lever * 100)}
-        className="relative mx-auto h-40 w-14 touch-none rounded-lg bg-card shadow-border"
+        className="pointer-events-auto relative mx-auto min-h-16 w-14 shrink basis-40 touch-none rounded-lg bg-card shadow-border"
         onPointerDown={(e) => {
           try {
             e.currentTarget.setPointerCapture(e.pointerId)
@@ -662,9 +756,10 @@ function TouchControls({
           const step =
             e.key === "ArrowUp" ? 0.05 : e.key === "ArrowDown" ? -0.05 : 0
           if (step) {
-            const v = Math.min(1, Math.max(0, lever + step))
-            controls.setThrottle(v)
-            setLever(v)
+            // The lever's arrows are the lever's, not the aim point's.
+            e.preventDefault()
+            e.stopPropagation()
+            set(lever + step)
           }
         }}
       >
@@ -672,11 +767,14 @@ function TouchControls({
           className="absolute inset-x-1.5 bottom-1.5 rounded-sm bg-primary"
           style={{ height: `calc(${lever * 100}% - 12px)` }}
         />
-        <span className="absolute inset-x-0 -bottom-6 text-center text-sm text-muted-foreground">
-          Throttle
-        </span>
       </div>
-      <div className="mt-6 flex flex-col gap-2 [&>button]:w-full [&>button]:px-2">
+      <span
+        aria-hidden="true"
+        className="shrink-0 text-center text-sm text-muted-foreground"
+      >
+        Throttle
+      </span>
+      <div className="pointer-events-auto flex shrink-0 flex-col gap-2 [&>button]:w-full [&>button]:px-2">
         {(phase === Phase.Descent ||
           (assist === 2 && phase === Phase.Flip)) && (
           <Button size="lg" onClick={() => onPress(B.IGNITE)}>
@@ -702,6 +800,32 @@ function TouchControls({
           </Button>
         )}
       </div>
+      {assist === 1 && phase === Phase.Final && (
+        <div
+          role="group"
+          aria-label="Aim point on the arms"
+          className="pointer-events-auto grid shrink-0 grid-cols-2 gap-2"
+        >
+          {(
+            [
+              ["up", "north", ArrowUp],
+              ["down", "south", ArrowDown],
+              ["left", "west", ArrowLeft],
+              ["right", "east", ArrowRight],
+            ] as const
+          ).map(([dir, name, Icon]) => (
+            <Button
+              key={dir}
+              variant="secondary"
+              size="icon-lg"
+              aria-label={`Aim point ${name}`}
+              onClick={() => controls.nudge(dir)}
+            >
+              <Icon absoluteStrokeWidth strokeWidth={1.75} />
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

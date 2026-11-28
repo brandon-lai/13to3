@@ -171,7 +171,8 @@ self.onmessage = (e: MessageEvent<ToWorker>) => {
       if (flight && !replaying) flight.setInput(m.input as Input)
       break
     case "press":
-      if (flight && !replaying) flight.press(m.buttons)
+      // A paused flight takes no calls; the pause sheet is in front of it.
+      if (flight && !replaying && !paused) flight.press(m.buttons)
       break
     case "warp":
       warp = Math.max(0, Math.min(m.warp, 50))

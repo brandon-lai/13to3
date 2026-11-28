@@ -95,6 +95,9 @@ export class Controls {
   private padPrev: boolean[] = []
   private padThrottleActive = false
   private aimRepeat = 0
+  // The last input reported to the flight. Anything that changes `input` (keys, the touch
+  // lever, the aim pad) is picked up by the next update, wherever the change came from.
+  private sent: Input | null = null
   onPress: (buttons: number) => void = () => {}
   onAction: (a: Action) => void = () => {}
 
@@ -104,6 +107,23 @@ export class Controls {
   configure(assist: Assist, enabled: boolean) {
     this.assist = assist
     this.enabled = enabled
+  }
+
+  /** Off while a sheet is open: keys there belong to the sheet, not the booster. */
+  setEnabled(enabled: boolean) {
+    this.enabled = enabled
+    if (!enabled) this.held.clear()
+  }
+
+  /** One step of the Level 1 aim point, as one press of an arrow key. */
+  nudge(dir: "left" | "right" | "up" | "down") {
+    const code = {
+      left: "ArrowLeft",
+      right: "ArrowRight",
+      up: "ArrowUp",
+      down: "ArrowDown",
+    }[dir]
+    this.nudgeAim(code)
   }
 
   /** Back to the starting stick: full throttle, centred. */
@@ -187,11 +207,10 @@ export class Controls {
     }
   }
 
-  /** Integrates held keys and polls gamepads. Returns true when the input changed. */
+  /** Integrates held keys and polls gamepads. Returns true when the input differs from the last one reported. */
   update(dt: number): boolean {
     if (!this.enabled) return false
-    const before = this.input
-    const i = { ...before }
+    const i = { ...this.input }
     const h = this.held
     if (this.assist > 0) {
       const rate = 120 // lever steps per second: 0 to full in about 1.7 s
@@ -217,13 +236,16 @@ export class Controls {
     this.pollGamepad(i)
     i.throttle = Math.round(i.throttle)
     this.input = i
-    return (
-      i.throttle !== before.throttle ||
-      i.pitch !== before.pitch ||
-      i.yaw !== before.yaw ||
-      i.aimX !== before.aimX ||
-      i.aimY !== before.aimY
-    )
+    const s = this.sent
+    const changed =
+      !s ||
+      i.throttle !== s.throttle ||
+      i.pitch !== s.pitch ||
+      i.yaw !== s.yaw ||
+      i.aimX !== s.aimX ||
+      i.aimY !== s.aimY
+    if (changed) this.sent = { ...i }
+    return changed
   }
 
   private pollGamepad(i: Input) {

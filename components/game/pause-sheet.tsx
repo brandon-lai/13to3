@@ -39,13 +39,13 @@ export function PauseSheet({
           <h3 id="keys-title" className="text-base font-semibold">
             Controls
           </h3>
-          <p className="mt-2 hidden text-[15px] text-muted-foreground pointer-coarse:block">
+          <p className="mt-2 hidden text-body-sm text-muted-foreground pointer-coarse:block">
             Tap the calls as they appear on screen.{" "}
             {assist > 0
               ? "The throttle lever and the engine buttons sit at the lower right, and appear when the flight needs them."
               : "The computer flies everything else."}
           </p>
-          <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-[15px] pointer-coarse:hidden">
+          <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-body-sm pointer-coarse:hidden">
             {keyHints(assist).map((k) => (
               <div key={k.label} className="contents">
                 <dt className="flex flex-wrap gap-1">

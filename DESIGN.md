@@ -165,9 +165,11 @@ the blue hour before sunrise over the Gulf, and the first light on the horizon.
 
 - **Colour posture: restrained, with a committed scene.** The 3D sky carries the colour;
   the chrome is blue-hour neutrals with one dawn accent under 5% of the viewport. The
-  accent marks lit engines and the one primary action. Green and red belong to the
-  guidance computer alone: the predicted path inside or outside the catch box, and the
-  tower GO / NO-GO call. They never decorate.
+  accent marks lit engines, the one filled action per view, links, and levels read as a
+  fill (the throttle lever, the score meters). Green and red belong to the guidance
+  computer: the predicted path inside or outside the catch box, its verdict in words, and
+  the tower GO / NO-GO call. Red also marks an error, which is a refusal; confirmations are
+  plain text with a check, never green. Neither colour decorates.
 - **Type: one family, two widths.** Archivo's width axis does what a broadcast package does:
   condensed numerals for readouts that update twenty times a second (tabular figures, so
   digits never jitter), and a slightly expanded heavy cut for display. It is a grotesque
@@ -183,7 +185,9 @@ the blue hour before sunrise over the Gulf, and the first light on the horizon.
 The engine diagram. Thirty-three nozzles in three rings; during the landing burn the inner
 thirteen glow, and at the switch ten go dark and three stay lit. It is the game's core skill,
 its name, its wordmark, and its favicon. On the landing page it is the logo; in flight it sits
-in the telemetry strip and tells you, in one glance, which engines you have left.
+in the telemetry strip and tells you, in one glance, which engines you have left. Through
+the landing burn and the final descent a larger copy sits above the captions, so the switch
+happens where the player is already looking.
 
 ## Colour
 
@@ -199,7 +203,9 @@ the divider colour, which measured 2.8:1 and failed the 3:1 boundary rule.
 ## Type
 
 Archivo, self-hosted through next/font, variable in weight and width. Weights 400 / 500 /
-600 / 800. Body is 17 px at 1.6. Display is fluid, `clamp(3rem, 8vw, 5.5rem)`; the front
+600 / 700 / 800, with 700 for titles. Body is 1.0625rem at 1.6 (17 px at the default
+size); secondary text is 0.9375rem and units 0.8125rem. Every step is in rem, so the whole
+scale follows the reader's font size and keeps its order. Display is fluid, `clamp(3rem, 8vw, 5.5rem)`; the front
 matter records its maximum. Readouts use `font-variant-numeric: tabular-nums` and width 78.
 Labels are sentence case, never tracked capitals; the one exception is the call itself,
 "TOWER GO" and "NO-GO", which is how the call is spoken on the loop and appears only on
@@ -208,8 +214,10 @@ those two buttons.
 ## Layout
 
 Experience surfaces (the flight, the replay) are full-bleed: the scene fills the viewport and
-the chrome sits at the edges, the telemetry strip along the bottom, the guidance readouts on
-the right, the call prompts centred above the strip. The landing page persuades with one idea
+the chrome sits at the edges: the top bar, the telemetry strip along the bottom, the guidance
+readouts on the right, the call prompts at the lower right above the strip, and the narration
+captions opposite them at the lower left. The HUD is three rows (top bar, scene, strip), so on
+a short phone the overlays shrink before anything covers the bar or the strip. The landing page persuades with one idea
 per screen over the live scene.
 
 The landing scene is one wide two-shot from a boat offshore, with the sun behind the camera:
@@ -217,9 +225,14 @@ the booster on thirteen engines above the tower, tightening onto the arms as it 
 The camera's optical centre sits at 70% of the width, so the booster frames beside the title
 card rather than behind it. Its first frame is `public/poster.jpg`, which paints before the 3D
 view is ready and stays put under reduced motion until someone presses play. A dark fade
-behind the overlaid header keeps the navigation legible over a bright sky. The model page is for reading: 68ch measure, tables that pin
+behind the overlaid header keeps the navigation legible over a bright sky. The hero is at
+least a screen tall and grows when the card needs more, so a short phone or high zoom never
+clips the headline; on phones the card fills most of that first screen and the scene is
+its backdrop. The model page is for reading: 68ch measure, tables that pin
 the parameter name. Phones keep the strip and the call buttons, and drop the secondary
-readouts into a disclosure.
+readouts into a disclosure whose toggle is labelled with the path's verdict ("In the box",
+"109 m off"), so the catch-box call never rests on colour alone. While a call is open it is
+the only prompt; the next cue waits for it.
 
 ## Known lint waivers
 

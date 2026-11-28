@@ -58,6 +58,7 @@ export function OutcomeSheet({
   const tel = result.tel
   const outcome = tel[T.outcome] as Outcome
   const caught = outcome === Outcome.Caught
+  const postable = caught && mode === "fly"
   const info = OUTCOME[outcome]
   const line =
     outcome === Outcome.OceanDivert
@@ -84,10 +85,7 @@ export function OutcomeSheet({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-xl"
-        showCloseButton
-      >
+      <DialogContent className="sm:max-w-xl" showCloseButton>
         <DialogHeader>
           <DialogTitle className="heading-wide text-3xl font-extrabold">
             {info.title}
@@ -99,10 +97,25 @@ export function OutcomeSheet({
 
         {caught && <ScoreCard tel={tel} assist={spec.assist} />}
 
-        <div className="flex flex-wrap gap-2">
+        {/* Posting comes straight after the score: it's the one thing a catch can't do later. */}
+        {postable && (
+          <Submit spec={spec} log={result.log} score={tel[T.scoreTotal]} />
+        )}
+
+        <div
+          className={
+            postable
+              ? "flex flex-wrap gap-2 border-t border-border pt-4"
+              : "flex flex-wrap gap-2"
+          }
+        >
           {mode === "fly" ? (
             <>
-              <Button size="lg" onClick={() => onRestart(true)}>
+              <Button
+                size="lg"
+                variant={postable ? "secondary" : "default"}
+                onClick={() => onRestart(true)}
+              >
                 <RotateCcw absoluteStrokeWidth strokeWidth={1.75} />
                 Fly the same sky again
               </Button>
@@ -130,7 +143,7 @@ export function OutcomeSheet({
           <h3 id="share-title" className="text-base font-semibold">
             Share this flight
           </h3>
-          <p className="text-[15px] text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground">
             The link carries the seed and your inputs, not video: whoever opens
             it re-flies your exact flight.
           </p>
@@ -164,10 +177,6 @@ export function OutcomeSheet({
             />
           )}
         </section>
-
-        {caught && mode === "fly" && (
-          <Submit spec={spec} log={result.log} score={tel[T.scoreTotal]} />
-        )}
       </DialogContent>
     </Dialog>
   )
@@ -207,7 +216,7 @@ function ScoreCard({ tel, assist }: { tel: Float64Array; assist: number }) {
     },
   ]
   return (
-    <div className="rounded-xl bg-raised p-4 shadow-border">
+    <div className="rounded-lg bg-raised p-4 shadow-border">
       <div className="flex items-baseline justify-between gap-4">
         <p className="text-sm text-muted-foreground">Score</p>
         <p className="text-sm text-muted-foreground">
@@ -221,13 +230,13 @@ function ScoreCard({ tel, assist }: { tel: Float64Array; assist: number }) {
         {rows.map((r) => (
           <div key={r.name}>
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-[15px] font-medium">
+              <dt className="text-body-sm font-medium">
                 {r.name}{" "}
                 <span className="text-sm font-normal text-muted-foreground">
                   ({r.weight} weight)
                 </span>
               </dt>
-              <dd className="readout text-[15px] text-strong">
+              <dd className="readout text-body-sm text-strong">
                 {nf0.format(r.value * 100)}%
               </dd>
             </div>
@@ -318,22 +327,30 @@ function Submit({
       ? "today's board"
       : `the ${ASSISTS[spec.assist].name.toLowerCase()} board`
   return (
-    <section
-      aria-labelledby="board-title"
-      className="flex flex-col gap-3 border-t border-border pt-4"
-    >
+    <section aria-labelledby="board-title" className="flex flex-col gap-3">
       <h3 id="board-title" className="text-base font-semibold">
         Post to {board}
       </h3>
       {state === "done" ? (
-        <p className="text-[15px] text-go" role="status">
-          {message}{" "}
-          <Link
-            className="text-primary underline"
-            href={`/leaderboard?assist=${spec.assist}&condition=${spec.condition}`}
-          >
-            See the board
-          </Link>
+        <p
+          className="flex items-start gap-2 text-body-sm text-strong"
+          role="status"
+        >
+          <Check
+            absoluteStrokeWidth
+            strokeWidth={1.75}
+            className="mt-1 shrink-0"
+            aria-hidden="true"
+          />
+          <span>
+            {message}{" "}
+            <Link
+              className="text-primary underline"
+              href={`/leaderboard?assist=${spec.assist}&condition=${spec.condition}`}
+            >
+              See the board
+            </Link>
+          </span>
         </p>
       ) : (
         <form onSubmit={submit} noValidate className="flex flex-col gap-3">
@@ -366,7 +383,7 @@ function Submit({
             )}
           </Field>
           {state === "error" && (
-            <p className="text-[15px] text-no-go" role="alert">
+            <p className="text-body-sm text-no-go" role="alert">
               {message}
             </p>
           )}

@@ -21,39 +21,39 @@ export default function Home() {
       <main id="main">
         <section
           aria-labelledby="hero-title"
-          className="relative isolate h-[100dvh] min-h-[640px] overflow-hidden"
+          // At least a screen tall, and taller when the card needs it: on a short phone or at
+          // high zoom the hero grows instead of clipping its headline.
+          className="relative isolate flex min-h-[max(100dvh,640px)] flex-col overflow-hidden"
         >
           <AttractScene>
-            <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl items-center px-5 pt-16 pb-28">
-              <div className="pointer-events-auto max-w-xl rounded-2xl bg-card p-6 shadow-float sm:p-8">
-                <h1
-                  id="hero-title"
-                  className="display text-[clamp(3rem,8vw,5.5rem)] leading-[0.96] font-extrabold tracking-[-0.03em]"
-                >
-                  So you think you can catch a rocket?
-                </h1>
-                <p className="mt-5 max-w-[34ch] text-lg text-foreground">
-                  Bring the booster home from 96 km and into the tower&apos;s
-                  arms.
-                </p>
-                <p className="mt-2 max-w-[48ch] text-[15px] text-muted-foreground">
-                  Thirty-three engines, a header tank&apos;s worth of propellant
-                  and real Brownsville winds, on physics checked against a real
-                  catch.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <ButtonLink size="xl" href="/fly?a=0&c=0">
-                    Fly the return
-                  </ButtonLink>
-                  <ButtonLink size="xl" variant="secondary" href="/fly">
-                    Choose a level and sky
-                  </ButtonLink>
-                </div>
-                <p className="mt-4 text-sm text-muted-foreground">
-                  No install, no account. Your first flight is a calm morning:
-                  the computer flies, you make the calls.
-                </p>
+            <div className="pointer-events-auto max-w-xl rounded-2xl bg-card p-6 shadow-float sm:p-8">
+              <h1
+                id="hero-title"
+                className="display text-[clamp(3rem,8vw,5.5rem)] leading-[0.96] font-extrabold tracking-[-0.03em]"
+              >
+                So you think you can catch a rocket?
+              </h1>
+              <p className="mt-5 max-w-[34ch] text-lg text-foreground">
+                Bring the booster home from 96 km and into the tower&apos;s
+                arms.
+              </p>
+              <p className="mt-2 max-w-[48ch] text-body-sm text-muted-foreground">
+                Thirty-three engines, a header tank&apos;s worth of propellant
+                and real Brownsville winds, on physics checked against a real
+                catch.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <ButtonLink size="xl" href="/fly?a=0&c=0">
+                  Fly the return
+                </ButtonLink>
+                <ButtonLink size="xl" variant="secondary" href="/fly">
+                  Choose a level and sky
+                </ButtonLink>
               </div>
+              <p className="mt-4 text-sm text-muted-foreground">
+                No install, no account. Your first flight is a calm morning: the
+                computer flies, you make the calls.
+              </p>
             </div>
           </AttractScene>
         </section>
@@ -115,19 +115,19 @@ export default function Home() {
               of the solving the flight computer does for you, and each level
               has its own leaderboard.
             </p>
-            <ol className="mt-10 grid divide-y divide-border rounded-xl shadow-border md:grid-cols-3 md:divide-x md:divide-y-0">
+            <ol className="mt-10 grid divide-y divide-border rounded-2xl shadow-border md:grid-cols-3 md:divide-x md:divide-y-0">
               {ASSISTS.map((a) => (
                 <li key={a.id} className="p-6">
                   <p className="text-sm text-muted-foreground">
                     {a.role}, score ×{[1, 1.5, 2][a.id]}
                   </p>
                   <h3 className="mt-1 text-2xl font-bold">{a.name}</h3>
-                  <p className="mt-2 text-[15px] text-muted-foreground">
+                  <p className="mt-2 text-body-sm text-muted-foreground">
                     {a.you}
                   </p>
                   <Link
                     href={`/fly?a=${a.id}&c=0`}
-                    className="mt-4 inline-flex h-10 items-center text-[15px] font-medium text-primary underline"
+                    className="mt-4 inline-flex h-10 items-center text-body-sm font-medium text-primary underline"
                   >
                     Fly at {a.role.toLowerCase()}
                   </Link>
@@ -161,7 +161,7 @@ export default function Home() {
           <p className="mt-6">
             <Link
               href="/model"
-              className="text-[15px] font-medium text-primary underline"
+              className="text-body-sm font-medium text-primary underline"
             >
               Every number in the model, and where it came from
             </Link>

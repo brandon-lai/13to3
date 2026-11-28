@@ -78,7 +78,7 @@ export function SwitchDemo() {
         <p className="readout text-4xl font-semibold text-strong">
           {three ? "3" : "13"}
         </p>
-        <p className="text-[15px] text-muted-foreground">
+        <p className="text-body-sm text-muted-foreground">
           {three
             ? "Ten shut down. Three to the arms."
             : "Thirteen engines on the landing burn"}

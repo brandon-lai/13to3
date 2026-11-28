@@ -49,24 +49,30 @@ export function AttractScene({ children }: { children: ReactNode }) {
           />
         )}
       </div>
-      {/* The headline comes before the scene's control in the reading and tab order. */}
-      {children}
-      {live !== null && (
-        <div className="absolute end-4 bottom-24 z-10 sm:end-6">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => (live ? setPaused((p) => !p) : setStarted(true))}
-          >
-            {playing ? (
-              <Pause absoluteStrokeWidth strokeWidth={1.75} />
-            ) : (
-              <Play absoluteStrokeWidth strokeWidth={1.75} />
-            )}
-            {playing ? "Pause the flight" : "Play the flight"}
-          </Button>
-        </div>
-      )}
+      {/*
+        The card is centred in the space between the header and the strip. Below desktop the
+        scene's control takes its own row under the card, so the two can never overlap; on
+        desktop, where the card sits at the left, it moves to the scene's lower right.
+      */}
+      <div className="pointer-events-none z-10 mx-auto grid w-full max-w-6xl flex-1 grid-rows-[1fr_auto_1fr] px-5 pt-20 pb-24">
+        <div className="row-start-2">{children}</div>
+        {live !== null && (
+          <div className="pointer-events-auto row-start-3 mt-4 self-start justify-self-end lg:absolute lg:end-6 lg:bottom-24 lg:mt-0">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => (live ? setPaused((p) => !p) : setStarted(true))}
+            >
+              {playing ? (
+                <Pause absoluteStrokeWidth strokeWidth={1.75} />
+              ) : (
+                <Play absoluteStrokeWidth strokeWidth={1.75} />
+              )}
+              {playing ? "Pause the flight" : "Play the flight"}
+            </Button>
+          </div>
+        )}
+      </div>
     </>
   )
 }

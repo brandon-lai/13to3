@@ -156,9 +156,10 @@ export function FlightApp({
           return !m
         })
       }
-      if (a === "pause" && mode === "fly") setPausedBoth(!paused)
+      // Once the flight is over there is nothing to pause.
+      if (a === "pause" && mode === "fly" && !result) setPausedBoth(!paused)
     },
-    [cycleCamera, toggleWarp, mode, setPausedBoth, paused]
+    [cycleCamera, toggleWarp, mode, setPausedBoth, paused, result]
   )
 
   // Boot: the renderer and the worker live for the whole visit.
@@ -188,7 +189,8 @@ export function FlightApp({
         if (m.warp !== undefined) setWarp(m.warp)
       } else if (m.type === "ready") {
         versionRef.current = m.version
-        setStatus("running")
+        // Without a 3D view the flight still runs; the notice saying so stays up.
+        setStatus((s) => (s === "nogl" ? s : "running"))
       } else if (m.type === "ended") {
         const res = {
           log: m.log,
@@ -268,6 +270,23 @@ export function FlightApp({
       worker.postMessage(msg)
     }
     let frames = 0
+    let instruments = 0
+    // No 3D view: the readouts, calls and controls still run, off a plain timer.
+    const startInstruments = () => {
+      let last = performance.now()
+      instruments = window.setInterval(() => {
+        const now = performance.now()
+        const dt = Math.min(0.1, (now - last) / 1000)
+        last = now
+        if (controls.update(dt))
+          worker.postMessage({
+            type: "input",
+            input: controls.input,
+          } satisfies ToWorker)
+        setTel(telRef.current.slice())
+        setHeader(headerRef.current ? headerRef.current.slice() : null)
+      }, 66)
+    }
     const restartWorker = () => {
       worldRef.current?.reset()
       frames = 0
@@ -287,8 +306,11 @@ export function FlightApp({
       try {
         await world.init(canvas, detectQuality())
       } catch {
-        if (!disposed) setStatus("nogl")
+        // The landing page keeps its poster and flies nothing.
+        if (disposed || mode === "attract") return
+        setStatus("nogl")
         startWorker()
+        startInstruments()
         return
       }
       if (disposed) {
@@ -393,6 +415,7 @@ export function FlightApp({
 
     return () => {
       disposed = true
+      window.clearInterval(instruments)
       detach()
       document.removeEventListener("visibilitychange", onVis)
       worker.postMessage({ type: "stop" } satisfies ToWorker)
@@ -415,6 +438,11 @@ export function FlightApp({
     if (holdClock !== undefined && status === "running")
       send({ type: "pause", paused: holdClock })
   }, [holdClock, status, send])
+
+  // Keys belong to whichever sheet is open; Space on a focused button presses that button.
+  useEffect(() => {
+    controls.setEnabled(mode === "fly" && !paused && !sheetOpen)
+  }, [controls, mode, paused, sheetOpen])
 
   // Wire the controls' callbacks to the latest handlers.
   useEffect(() => {
@@ -464,6 +492,11 @@ export function FlightApp({
           onWarp={toggleWarp}
           onMute={() => onAction("mute")}
           onPause={() => setPausedBoth(true)}
+          onResults={
+            result && !sheetOpen && !attract
+              ? () => setSheetOpen(true)
+              : undefined
+          }
           controls={controls}
         />
       ) : null,
@@ -484,6 +517,9 @@ export function FlightApp({
       setPausedBoth,
       runId,
       controls,
+      result,
+      sheetOpen,
+      attract,
     ]
   )
 
@@ -531,7 +567,7 @@ function Loading() {
       role="status"
       className="absolute inset-0 grid place-items-center text-muted-foreground"
     >
-      <p className="text-[15px]">Loading the flight computer and the pad</p>
+      <p className="text-body-sm">Loading the flight computer and the pad</p>
     </div>
   )
 }
@@ -539,7 +575,7 @@ function Loading() {
 function NoGl() {
   return (
     <div className="absolute inset-x-0 top-1/3 mx-auto max-w-md px-6 text-center">
-      <p className="text-[15px] text-muted-foreground">
+      <p className="text-body-sm text-muted-foreground">
         This browser can&apos;t draw the 3D view, so you&apos;re flying on
         instruments. The physics and every readout below are the same.
       </p>

@@ -63,19 +63,19 @@ export function ClipExporter({
   return (
     <div className="rounded-lg bg-raised p-4 shadow-border">
       {state === "checking" && (
-        <p className="text-[15px] text-muted-foreground">
+        <p className="text-body-sm text-muted-foreground">
           Checking the video encoder
         </p>
       )}
       {state === "unsupported" && (
-        <p className="text-[15px] text-muted-foreground">
+        <p className="text-body-sm text-muted-foreground">
           This browser can&apos;t encode video here. Chrome, Edge and Safari 17
           or later can; the replay link works everywhere.
         </p>
       )}
       {state === "rendering" && (
         <div>
-          <p className="text-[15px]">
+          <p className="text-body-sm">
             Rendering the last half minute, 720 by 1280
           </p>
           <div
@@ -117,7 +117,7 @@ export function ClipExporter({
         </div>
       )}
       {state === "error" && (
-        <p className="text-[15px] text-no-go">
+        <p className="text-body-sm text-no-go">
           The clip didn&apos;t render. The replay link still works.
         </p>
       )}

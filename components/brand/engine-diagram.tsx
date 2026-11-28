@@ -1,6 +1,6 @@
 // The engine diagram: thirty-three nozzles in three rings. In flight it shows which engines
 // are lit; on its own it is the wordmark, thirteen lit and then three.
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 import { G } from "@/lib/game/params"
 import { EngineState, engineLayout } from "@/lib/sim/layout"

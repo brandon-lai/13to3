@@ -97,7 +97,7 @@ export default async function LeaderboardPage({
                 <Link
                   href={href(a.id, condition)}
                   aria-current={a.id === assist ? "page" : undefined}
-                  className="inline-flex h-11 items-center gap-2 rounded-sm bg-secondary px-4 text-[15px] font-medium shadow-border transition-colors duration-150 hover:bg-secondary-hover aria-[current=page]:bg-foreground aria-[current=page]:text-background aria-[current=page]:shadow-none"
+                  className="inline-flex h-11 items-center gap-2 rounded-sm bg-secondary px-4 text-body-sm font-medium shadow-border transition-colors duration-150 hover:bg-secondary-hover aria-[current=page]:bg-foreground aria-[current=page]:text-background aria-[current=page]:shadow-none"
                 >
                   {a.name}
                   <span className="readout opacity-80">
@@ -115,7 +115,7 @@ export default async function LeaderboardPage({
                 <Link
                   href={href(assist, c)}
                   aria-current={c === condition ? "page" : undefined}
-                  className="inline-flex h-10 items-center rounded-sm px-3 text-[15px] text-muted-foreground underline-offset-[6px] transition-colors duration-150 hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:underline"
+                  className="inline-flex h-10 items-center rounded-sm px-3 text-body-sm text-muted-foreground underline-offset-[6px] transition-colors duration-150 hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:underline"
                 >
                   {conditionName(c)}
                 </Link>
@@ -133,7 +133,7 @@ export default async function LeaderboardPage({
           </div>
 
           {ref ? (
-            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-card px-4 py-3 text-[15px] shadow-border">
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-card px-4 py-3 text-body-sm shadow-border">
               <EngineMark size={28} label="" />
               <span>
                 The autopilot, left to itself on seed {ref.seed}, scores{" "}
@@ -150,7 +150,7 @@ export default async function LeaderboardPage({
               </Link>
             </p>
           ) : (
-            <p className="mt-4 text-[15px] text-muted-foreground">
+            <p className="mt-4 text-body-sm text-muted-foreground">
               {assist > 0
                 ? "The autopilot only flies Level 0, so there's no reference run at this level."
                 : "Today's seed is new, so there's no reference run for it yet."}
@@ -158,7 +158,7 @@ export default async function LeaderboardPage({
           )}
 
           {!hasDatabase ? (
-            <div className="mt-8 rounded-xl bg-card p-6 shadow-border">
+            <div className="mt-8 rounded-2xl bg-card p-6 shadow-border">
               <h3 className="text-lg font-semibold">
                 The board isn&apos;t connected yet
               </h3>
@@ -171,7 +171,7 @@ export default async function LeaderboardPage({
           ) : failed ? (
             <div
               role="alert"
-              className="mt-8 rounded-xl bg-card p-6 shadow-border"
+              className="mt-8 rounded-2xl bg-card p-6 shadow-border"
             >
               <h3 className="text-lg font-semibold">
                 The board couldn&apos;t be read
@@ -181,7 +181,7 @@ export default async function LeaderboardPage({
               </p>
             </div>
           ) : runs && runs.length === 0 ? (
-            <div className="mt-8 rounded-xl bg-card p-6 shadow-border">
+            <div className="mt-8 rounded-2xl bg-card p-6 shadow-border">
               <h3 className="text-lg font-semibold">
                 No one&apos;s on this board yet
               </h3>
@@ -194,38 +194,38 @@ export default async function LeaderboardPage({
               role="region"
               aria-labelledby="board-title"
               tabIndex={0}
-              className="relative mt-8 overflow-x-auto rounded-xl bg-card shadow-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="relative mt-8 overflow-x-auto rounded-2xl bg-card shadow-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <table className="w-full min-w-[480px] text-[15px]">
+              <table className="w-full text-body-sm">
                 <thead>
                   <tr className="border-b border-border bg-raised text-muted-foreground">
                     <th
                       scope="col"
-                      className="w-16 px-4 py-2.5 text-end font-medium"
+                      className="w-12 px-3 py-2.5 text-end font-medium sm:w-16 sm:px-4"
                     >
                       Rank
                     </th>
                     <th
                       scope="col"
-                      className="px-4 py-2.5 text-start font-medium"
+                      className="px-3 py-2.5 text-start font-medium sm:px-4"
                     >
                       Pilot
                     </th>
                     <th
                       scope="col"
-                      className="px-4 py-2.5 text-end font-medium"
+                      className="px-3 py-2.5 text-end font-medium sm:px-4"
                     >
                       Score
                     </th>
                     <th
                       scope="col"
-                      className="px-4 py-2.5 text-start font-medium"
+                      className="hidden px-3 py-2.5 text-start font-medium sm:table-cell sm:px-4"
                     >
                       Flown
                     </th>
                     <th
                       scope="col"
-                      className="px-4 py-2.5 text-start font-medium"
+                      className="px-3 py-2.5 text-start font-medium sm:px-4"
                     >
                       <span className="sr-only">Replay</span>
                     </th>
@@ -237,22 +237,22 @@ export default async function LeaderboardPage({
                       key={r.id}
                       className="border-b border-border last:border-0"
                     >
-                      <td className="readout px-4 py-3 text-end text-muted-foreground">
+                      <td className="readout px-3 py-3 text-end text-muted-foreground sm:px-4">
                         {i + 1}
                       </td>
                       <th
                         scope="row"
-                        className="px-4 py-3 text-start font-medium text-foreground"
+                        className="px-3 py-3 text-start font-medium break-words text-foreground sm:px-4"
                       >
                         {r.name}
                       </th>
-                      <td className="readout px-4 py-3 text-end font-semibold text-strong">
+                      <td className="readout px-3 py-3 text-end font-semibold text-strong sm:px-4">
                         {nf.format(r.score)}
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">
+                      <td className="hidden px-3 py-3 text-muted-foreground sm:table-cell sm:px-4">
                         {when.format(new Date(r.createdAt))}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-3 sm:px-4">
                         <Link
                           href={`/r/${r.id}`}
                           prefetch={false}

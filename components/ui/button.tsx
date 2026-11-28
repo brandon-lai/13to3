@@ -3,7 +3,7 @@
 // 40-44px controls (44px on coarse pointers), and call variants for the tower GO / NO-GO.
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import Link from "next/link"
 import type { ComponentProps } from "react"
 
@@ -26,7 +26,7 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-10 gap-2 px-4 text-[15px] has-[>svg:first-child]:ps-3.5 pointer-coarse:h-11",
+          "h-10 gap-2 px-4 text-body-sm has-[>svg:first-child]:ps-3.5 pointer-coarse:h-11",
         sm: "h-8 gap-1.5 px-3 text-sm has-[>svg:first-child]:ps-2.5 pointer-coarse:h-10",
         lg: "h-11 gap-2 px-5 text-base has-[>svg:first-child]:ps-4.5 pointer-coarse:h-12",
         xl: "h-14 gap-2.5 px-7 text-lg font-semibold has-[>svg:first-child]:ps-6.5",

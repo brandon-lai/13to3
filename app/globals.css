@@ -4,6 +4,12 @@
 
 /* One scheme: blue hour over the Gulf. See DESIGN.md for the direction and measured pairs. */
 
+/* Type steps in rem, so they follow the reader's font size along with Tailwind's own steps. */
+@theme {
+  --text-body-sm: 0.9375rem;
+  --text-unit: 0.8125rem;
+}
+
 @theme inline {
   --font-heading: var(--font-archivo);
   --font-sans: var(--font-archivo);
@@ -172,7 +178,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.6;
     caret-color: var(--primary);
     accent-color: var(--primary);

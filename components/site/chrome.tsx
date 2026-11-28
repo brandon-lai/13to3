@@ -40,7 +40,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               >
                 <Link
                   href={n.href}
-                  className="inline-flex h-10 items-center rounded-sm px-2.5 text-[15px] font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:bg-secondary sm:px-3"
+                  className="inline-flex h-10 items-center rounded-sm px-2.5 text-body-sm font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:bg-secondary sm:px-3"
                 >
                   {n.label}
                 </Link>
@@ -56,7 +56,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-[15px] text-muted-foreground md:grid-cols-[1fr_auto]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-body-sm text-muted-foreground md:grid-cols-[1fr_auto]">
         <div className="max-w-[62ch] space-y-3">
           <p>
             Thirteen to Three is an independent fan project. It is not
