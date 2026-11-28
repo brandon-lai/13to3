@@ -81,7 +81,7 @@ export default async function LeaderboardPage({
     <>
       <SiteHeader />
       <main id="main" className="mx-auto max-w-4xl px-5 pt-16 pb-24">
-        <h1 className="display text-5xl leading-[1.02] font-extrabold tracking-[-0.02em] sm:text-6xl">
+        <h1 className="display text-4xl leading-[1.02] font-extrabold tracking-[-0.02em] sm:text-6xl">
           Leaderboard
         </h1>
         <p className="mt-5 max-w-[62ch] text-lg text-muted-foreground">

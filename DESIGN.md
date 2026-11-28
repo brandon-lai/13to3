@@ -215,8 +215,9 @@ those two buttons.
 
 Experience surfaces (the flight, the replay) are full-bleed: the scene fills the viewport and
 the chrome sits at the edges: the top bar, the telemetry strip along the bottom, the guidance
-readouts on the right, the call prompts at the lower right above the strip, and the narration
-captions opposite them at the lower left. The HUD is three rows (top bar, scene, strip), so on
+readouts on the right, the call prompts at the lower right above the strip (beside the
+readouts' column, never under it, so a short laptop window can't hide the call), and the
+narration captions opposite them at the lower left. The HUD is three rows (top bar, scene, strip), so on
 a short phone the overlays shrink before anything covers the bar or the strip. The landing page persuades with one idea
 per screen over the live scene.
 

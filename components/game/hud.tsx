@@ -147,7 +147,10 @@ export function FlightHud(p: Props) {
                 className={cn(
                   "flex flex-col items-stretch gap-3 sm:items-end",
                   // On touch, Levels 1 and 2 keep the throttle lever's column clear at the right.
-                  touchColumn && "pointer-coarse:pe-[6.5rem]"
+                  touchColumn && "pointer-coarse:pe-[6.5rem]",
+                  // At desktop widths the readouts stand at the right; the call sits beside
+                  // them, never under them, however short the window.
+                  mode === "fly" && flying && "lg:pointer-fine:pe-[16.25rem]"
                 )}
               >
                 {mode === "fly" && flying && <Prompts {...p} phase={phase} />}
@@ -241,7 +244,7 @@ function TopBar({
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2">
         {onResults && (
-          <Button size="sm" onClick={onResults}>
+          <Button id="flight-results" size="sm" onClick={onResults}>
             Flight results
           </Button>
         )}
@@ -310,7 +313,7 @@ function TopBar({
             <Volume2 absoluteStrokeWidth strokeWidth={1.75} />
           )}
         </Button>
-        {mode === "fly" && (
+        {mode === "fly" && (tel[T.outcome] as Outcome) === Outcome.Flying && (
           <Button
             variant="secondary"
             size="icon-sm"
@@ -541,7 +544,13 @@ function flyingCue(
   return null
 }
 
-function GuidancePanel({ tel, header, spec, open }: Props & { open: boolean }) {
+function GuidancePanel({
+  tel,
+  header,
+  spec,
+  mode,
+  open,
+}: Props & { open: boolean }) {
   const h = header
   const status = pathStatus(h)
   const margin = h ? h[PH.fuelMargin] : NaN
@@ -557,6 +566,10 @@ function GuidancePanel({ tel, header, spec, open }: Props & { open: boolean }) {
         // In flow below desktop; at desktop widths it stands beside the scene, at the right for
         // a mouse and at the left on a touchscreen, where the throttle column takes the right.
         "pointer-events-none w-60 shrink-0 flex-col gap-px overflow-hidden rounded-lg bg-border shadow-float max-lg:pointer-events-auto lg:absolute lg:top-0 lg:flex lg:pointer-coarse:start-5 lg:pointer-fine:end-5",
+        // On a phone at Levels 1 and 2 the throttle column owns the right edge.
+        mode === "fly" &&
+          spec.assist > 0 &&
+          "max-lg:pointer-coarse:max-w-[calc(100%-6.5rem)]",
         open ? "flex" : "hidden"
       )}
     >

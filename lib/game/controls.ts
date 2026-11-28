@@ -209,7 +209,11 @@ export class Controls {
 
   /** Integrates held keys and polls gamepads. Returns true when the input differs from the last one reported. */
   update(dt: number): boolean {
-    if (!this.enabled) return false
+    if (!this.enabled) {
+      // The pad's Start still works with a sheet open, so a couch player can resume.
+      this.pollPadStart()
+      return false
+    }
     const i = { ...this.input }
     const h = this.held
     if (this.assist > 0) {
@@ -246,6 +250,18 @@ export class Controls {
       i.aimY !== s.aimY
     if (changed) this.sent = { ...i }
     return changed
+  }
+
+  private pollPadStart() {
+    const pads =
+      typeof navigator !== "undefined" && navigator.getGamepads
+        ? navigator.getGamepads()
+        : []
+    const pad = Array.from(pads).find((p) => p && p.connected)
+    if (!pad) return
+    const pressed = pad.buttons.map((b) => b.pressed)
+    if (pressed[9] && !this.padPrev[9]) this.onAction("pause")
+    this.padPrev = pressed
   }
 
   private pollGamepad(i: Input) {

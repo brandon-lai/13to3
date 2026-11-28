@@ -85,7 +85,12 @@ export function OutcomeSheet({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl" showCloseButton>
+      <DialogContent
+        className="sm:max-w-xl"
+        showCloseButton
+        // Closed, the card leaves a way back in the top bar; focus goes there, not to the page.
+        finalFocus={() => document.getElementById("flight-results")}
+      >
         <DialogHeader>
           <DialogTitle className="heading-wide text-3xl font-extrabold">
             {info.title}

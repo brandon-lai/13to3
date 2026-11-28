@@ -491,7 +491,9 @@ export function FlightApp({
           onCamera={chooseCamera}
           onWarp={toggleWarp}
           onMute={() => onAction("mute")}
-          onPause={() => setPausedBoth(true)}
+          onPause={() => {
+            if (!result) setPausedBoth(true)
+          }}
           onResults={
             result && !sheetOpen && !attract
               ? () => setSheetOpen(true)
