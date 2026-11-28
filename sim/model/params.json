@@ -1112,7 +1112,6 @@
      "value": 0.5,
      "unit": "of tilt authority",
      "label": "estimate",
-     "source": "autopilot",
      "note": "The approach toward the tower is planned to need half the sideways acceleration the tilt limit allows, leaving the rest for wind and error."
     },
     {
@@ -1121,7 +1120,6 @@
      "value": 0.8,
      "unit": "of tilt authority",
      "label": "estimate",
-     "source": "autopilot",
      "note": "While aiming the descent, the predictor assumes the landing burn can brake sideways at this share of the tilt limit."
     },
     {
